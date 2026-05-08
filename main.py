@@ -1,16 +1,15 @@
-# This is a sample Python script.
+from calculator import CartCalculator
+from checkout import Checkout
+from visualizer import CartVisualizer
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+my_cart = [101, 103]
 
+calc = CartCalculator()
+before, after = calc.get_stats(my_cart)
+print(f"До: {before}, После: {after}")
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+check = Checkout()
+print(f"К оплате с НДС: {check.get_final_amount(my_cart, include_vat=True)}")
 
-
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+viz = CartVisualizer()
+viz.save_bar_chart(my_cart)
